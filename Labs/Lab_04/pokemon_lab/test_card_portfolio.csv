@@ -1,5 +1,5 @@
-index,card_id,card_name,set_name,card_market_value,binder_name,page_number,slot_number
-0-1-1,base1-1,,NOT_FOUND,0.0,0,1,1
-0-2-8,base1-4,,NOT_FOUND,0.0,0,2,8
-0-3-4,base1-58,,NOT_FOUND,0.0,0,3,4
-0-3-5,base1-58,,NOT_FOUND,0.0,0,3,5
+index,binder_name,page_number,slot_number,card_name,set_name,card_market_value
+0-1-1,0,1,1,Alakazam,Base Set,65.5
+0-2-8,0,2,8,Charizard,Base Set,250.75
+0-3-4,0,3,4,Pikachu,Base Set,5.15
+0-3-5,0,3,5,Pikachu,Base Set,5.15

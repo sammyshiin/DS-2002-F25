@@ -1,32 +1,64 @@
 @make Test
 --- Running Test Pipeline (Built-in Test Modes) ---
-the script is starting in Test Mode...
-Successfully updated and saved to 'test_card_portfolio.csv'.
-in Test Mode...
-=== Pokémon Card Portfolio Summary ===
-Total Portfolio Value: $0.00
-Most Valuable Card:
-  Name : nan
-  ID   : base1-1
-  Value: $0.00
+# 1. Run the update script (triggers test() function by default)
+the script is running in test mode...
+Portfolio successfully updated and saved to test_card_portfolio.csv
+# 2. Run the summary script (triggers test() function by default)
+running in the test mode
+
+ Pokémon Card Portfolio Summary
+
+ Total Portfolio Market Value: $326.55
+
+ Most Valuable Card:
+Name: Charizard
+Set: Base Set
+Market Value: $250.75
 Test complete.
 
 @make Add_Set
 --- Adding New Card Set ---
 Enter the TCG Card Set ID: base4
 Fetching data for set ID: base4 ...
+***Got 504 Error, so I downloaded the files professor provided. 
+
+
 
 @make all
+@this one was before API started to crash; it used to work with base 1 and base 4
 Starting the production pipeline...
 Step 1: Updating the card portfolio...
 Successfully updated and saved to 'card_portfolio.csv'.
 Step 2: Generating summary report...
-=== Pokémon Card Portfolio Summary ===
+ Pokémon Card Portfolio Summary 
 Total Portfolio Value: $5,677.96
-Most Valuable Card:
-  Name : Charizard
-  ID   : base1-4
-  Value: $457.99
-Production pipeline completed successfully.
+ Most Valuable Card:
+Name : Charizard
+Set   : base1-4
+Market Value: $457.99
+Test complete.
 
+@make all
+@this one was after 504 error; base1.json provided by professor somehow keeps giving me 504 error AGAIN
+@ so I only had to work with base 4
+Total Portfolio Market Value: $1,866.85
+
+ Most Valuable Card:
+Name: Charizard
+Set: Base Set 2
+Market Value: $304.88
+Completed
+
+@make all
+@this one is when I said 'no' to refresh. base1 and base4
+
+Pokémon Card Portfolio Summary
+
+ Total Portfolio Market Value: $5,646.74
+
+ Most Valuable Card:
+Name: Charizard
+Set: Base
+Market Value: $457.11
+Completed
 

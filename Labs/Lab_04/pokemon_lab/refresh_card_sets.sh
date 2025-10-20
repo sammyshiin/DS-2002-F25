@@ -1,14 +1,15 @@
 #!/bin/bash
-echo "Refreshing all card sets in the card_set_lookup/ directory"
+echo "we are refreshing all card sets in card_set_lookup/"
 
 for FILE in card_set_lookup/*.json; do
-	[ -e "$FILE" ] || { echo "No card set files found to refresh."; exit 0; }
+	if [ ! -e "$FILE" ]; then
+        echo "No JSON files found in card_set_lookup/. Nothing to refresh."
+        exit 0
+    fi
 	SET_ID=$(basename "$FILE" .json)
 	echo "We are updating set: $SET_ID "
 	curl -s "https://api.pokemontcg.io/v2/cards?q=set.id:$SET_ID" -o "$FILE"
-	if [ $? -eq 0 ]; then
-	echo "Data for '$SET_ID' successfully refreshed and saved to '$FILE'"
-	fi
+	echo "Updated data written to $FILE"
 done
 
 echo "all card sets have been refreshed."
